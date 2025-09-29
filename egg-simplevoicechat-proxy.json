@@ -1,0 +1,62 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2025-09-29T17:30:11+02:00",
+    "name": "Simple Voicechat Proxy",
+    "author": "dreamrealms@proton.me",
+    "description": "Voicechat forwarder using socat",
+    "features": null,
+    "docker_images": {
+        "ghcr.io\/itzstanleex\/udp-forwarder:latest": "ghcr.io\/itzstanleex\/udp-forwarder:latest"
+    },
+    "file_denylist": [],
+    "startup": "echo \"Starting UDP forwarder: {{LOCAL_PORT}} -> {{REMOTE_HOST}}:{{REMOTE_PORT}}\"",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": [\r\n        \"Starting UDP forwarder\"\r\n    ]\r\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\r\necho \"UDP Forwarder installation complete\"\r\necho \"Ready to forward UDP traffic\"",
+            "container": "alpine:3.4",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Local Port",
+            "description": "Port on which the UDP forwarder will listen",
+            "env_variable": "LOCAL_PORT",
+            "default_value": "4000",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Remote Host",
+            "description": "IP address or hostname of the remote server",
+            "env_variable": "REMOTE_HOST",
+            "default_value": "127.0.0.1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Remote Port",
+            "description": "Port on the remote server",
+            "env_variable": "REMOTE_PORT",
+            "default_value": "4000",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        }
+    ]
+}
